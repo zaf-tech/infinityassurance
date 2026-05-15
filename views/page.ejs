@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= page.seo.title %></title>
+    <meta name="description" content="<%= page.seo.description %>">
+    <meta name="theme-color" content="#123049">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-bar">
+        <a class="brand" href="/">
+          <span class="brand-mark">IA</span>
+          <span>
+            <strong>Infinity Assurance</strong>
+            <small>Maple, ON</small>
+          </span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav id="site-nav" class="site-nav">
+          <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+          <a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">About</a>
+          <a href="/services" class="<%= currentPath === '/services' ? 'active' : '' %>">Services</a>
+          <a href="/faq" class="<%= currentPath === '/faq' ? 'active' : '' %>">FAQ</a>
+          <a href="/testimonials" class="<%= currentPath === '/testimonials' ? 'active' : '' %>">Testimonials</a>
+          <a href="/blog" class="<%= currentPath === '/blog' ? 'active' : '' %>">Blog</a>
+          <a href="/contact" class="<%= currentPath === '/contact' ? 'active' : '' %>">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow"><%= page.hero ? page.hero.eyebrow : (page.label || 'Infinity Assurance') %></p>
+          <h1><%= page.hero ? page.hero.heading : page.heading %></h1>
+          <p class="lead"><%= page.hero ? page.hero.body : page.copy %></p>
+          <% if (page.hero ? (page.hero.primaryCta || page.hero.secondaryCta) : (page.primaryCta || page.secondaryCta)) { %>
+            <div class="hero-actions">
+              <% if (page.hero ? page.hero.primaryCta : page.primaryCta) { %>
+                <a class="button button-primary" href="<%= (page.hero ? page.hero.primaryCta : page.primaryCta).href %>"><%= (page.hero ? page.hero.primaryCta : page.primaryCta).label %></a>
+              <% } %>
+              <% if (page.hero ? page.hero.secondaryCta : page.secondaryCta) { %>
+                <a class="button button-secondary" href="<%= (page.hero ? page.hero.secondaryCta : page.secondaryCta).href %>"><%= (page.hero ? page.hero.secondaryCta : page.secondaryCta).label %></a>
+              <% } %>
+            </div>
+          <% } %>
+        </div>
+      </section>
+
+      <% if (page.contactPoints) { %>
+        <section class="section">
+          <div class="container contact-grid">
+            <% page.contactPoints.forEach((point) => { %>
+              <article class="info-card">
+                <span class="eyebrow"><%= point.label %></span>
+                <% if (point.href) { %>
+                  <a href="<%= point.href %>"><%= point.value %></a>
+                <% } else if (point.lines) { %>
+                  <div class="address-lines">
+                    <% point.lines.forEach((line) => { %>
+                      <span><%= line %></span>
+                    <% }) %>
+                  </div>
+                <% } else { %>
+                  <p><%= point.value %></p>
+                <% } %>
+              </article>
+            <% }) %>
+          </div>
+        </section>
+      <% } %>
+
+      <% if (page.sections) { %>
+        <% page.sections.forEach((section) => { %>
+          <section class="section">
+            <div class="container">
+              <p class="eyebrow"><%= section.label %></p>
+              <div class="section-heading">
+                <h2><%= section.title %></h2>
+                <p><%= section.copy %></p>
+              </div>
+              <% if (section.cards) { %>
+                <div class="card-grid">
+                  <% section.cards.forEach((card) => { %>
+                    <article class="feature-card">
+                      <h3><%= card.title %></h3>
+                      <p><%= card.text %></p>
+                    </article>
+                  <% }) %>
+                </div>
+              <% } %>
+              <% if (section.steps) { %>
+                <ol class="steps">
+                  <% section.steps.forEach((step) => { %>
+                    <li><%= step %></li>
+                  <% }) %>
+                </ol>
+              <% } %>
+            </div>
+          </section>
+        <% }) %>
+      <% } %>
+
+      <% if (page.cards) { %>
+        <section class="section">
+          <div class="container">
+            <div class="card-grid">
+              <% page.cards.forEach((card) => { %>
+                <article class="feature-card">
+                  <h3><%= card.title %></h3>
+                  <p><%= card.text %></p>
+                </article>
+              <% }) %>
+            </div>
+          </div>
+        </section>
+      <% } %>
+
+      <% if (page.highlights) { %>
+        <section class="section">
+          <div class="container highlight-strip">
+            <% page.highlights.forEach((item) => { %>
+              <span><%= item %></span>
+            <% }) %>
+          </div>
+        </section>
+      <% } %>
+
+      <section class="section cta-band">
+        <div class="container cta-stack">
+          <div>
+            <p class="eyebrow">Ready to talk</p>
+            <h2>Reach Infinity Assurance by phone.</h2>
+          </div>
+          <div class="cta-grid">
+            <article class="info-card cta-card">
+              <span class="eyebrow">Phone</span>
+              <a class="cta-link" href="tel:6477700450">647-770-0450</a>
+            </article>
+            <article class="info-card cta-card">
+              <span class="eyebrow">Address</span>
+              <div class="address-lines">
+                <% (site.addressLines || []).forEach((line) => { %>
+                  <span><%= line %></span>
+                <% }) %>
+              </div>
+            </article>
+          </div>
+          <div>
+            <a class="button button-primary" href="/contact">Contact Infinity Assurance</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>Infinity Assurance</strong>
+          <div class="address-lines footer-address">
+            <span>5 Gianmarco Way</span>
+            <span>Maple, ON</span>
+            <span>L6A 3J4</span>
+          </div>
+          <p><a href="tel:6477700450">647-770-0450</a></p>
+        </div>
+        <div>
+          <p><a href="/privacy">Privacy Policy</a></p>
+          <p><a href="/terms">Terms of Use</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
