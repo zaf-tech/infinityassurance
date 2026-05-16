@@ -147,7 +147,7 @@ Rendered by `home.ejs`. Sections in document order:
 
 ### 5.10 Contact Section
 - 2-column parallax:
-  - Left: "OUR ADDRESS" — 5 Melanie Drive, Unit 10, Brampton, ON, L6T 4K8 | Tel: 905-799-800 | Mobile: 647-770-0450 | Hours: Mon–Fri 9–18, Sat 11–17
+  - Left: "OUR ADDRESS" — 5 Gianmarco Way, Maple, ON, L6A 3J4 | Mobile: 647-770-0450 | Hours: Mon–Fri 9–18, Sat 11–17
   - Right: "ONLINE APPOINTMENT" form — Name, Email, Message, Submit (POST `/contact`)
 
 ### 5.11 Footer
