@@ -18,7 +18,12 @@
       "Bash(git -C c:/git/infinityassurance add views/inner-page.ejs)",
       "Bash(git -C c:/git/infinityassurance commit -m \"feat: add inner-page EJS template\")",
       "Bash(git rm *)",
-      "Bash(timeout 5 node server.js)"
+      "Bash(timeout 5 node server.js)",
+      "Bash(timeout 5s node c:\\\\git\\\\infinityassurance\\\\server.js)",
+      "Bash(timeout 5s node server.js)",
+      "PowerShell($procs = Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess | Sort-Object -Unique; if \\($procs\\) { $procs | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue; Write-Output \"Killed PID $_\" } } else { Write-Output \"No process on 3001\" })",
+      "Bash(node server.js)",
+      "Bash(gh pr create --repo zaf-tech/infinityassurance123 --base main --head develop --title 'Infinity Assurance old-site replica' --body ' *)"
     ]
   }
 }
