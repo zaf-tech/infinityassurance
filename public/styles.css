@@ -154,8 +154,18 @@ ul { list-style: none; }
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  background-size: cover;
+  background-position: center;
 }
 .et_pb_slide.et-pb-active-slide { display: flex; }
+
+/* Slide background images */
+#slider-track .et_pb_slide:nth-child(1) { background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/images/slider5.jpg'); }
+#slider-track .et_pb_slide:nth-child(2) { background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/images/banner-dental.jpg'); }
+#slider-track .et_pb_slide:nth-child(3) { background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/images/slider9.jpg'); }
+#slider-track .et_pb_slide:nth-child(4) { background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/images/disability-insurance-banner.png'); }
+#slider-track .et_pb_slide:nth-child(5) { background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/images/portland-banner-7.jpg'); }
+#slider-track .et_pb_slide:nth-child(6) { background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/images/Supervisa-web.jpg'); }
 
 .et_pb_container {
   width: 100%;
