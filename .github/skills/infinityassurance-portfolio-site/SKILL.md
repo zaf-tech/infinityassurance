@@ -110,3 +110,7 @@ Return output in this order:
 - Build a 5-page Infinity Assurance portfolio website using this skill, with a conservative professional visual style and phone-first conversion.
 - Create MVP one-page website content for Infinity Assurance inspired by myfinancialdoctors.com, including SEO metadata and launch checklist.
 - Generate Home and Services pages for infinityassurance.ca with Maple-local trust messaging and contact-first CTAs.
+
+## Related Skills
+- Use `/infinityassurance-website-qa` to run a production QA audit and release recommendation after implementation.
+- Use `/infinityassurance-regression-smoke-tests` for quick route and CTA regression checks after each change.

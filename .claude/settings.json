@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\git\\\\infinityassurance\\\\docs\\\\superpowers\\\\specs\")",
+      "Skill(superpowers:writing-plans)",
+      "Skill(superpowers:writing-plans:*)",
+      "Skill(superpowers:subagent-driven-development)",
+      "Skill(superpowers:subagent-driven-development:*)",
+      "Read(//c/Users/Admin/.claude/plugins/cache/claude-plugins-official/superpowers/5.1.0/skills/subagent-driven-development/**)",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"C:\\\\git\\\\infinityassurance\\\\public\\\\images\")",
+      "PowerShell(\\(Get-ChildItem \"C:\\\\git\\\\infinityassurance\\\\public\\\\images\"\\).Count)",
+      "Bash(Test-Path -Path \"public\\\\images\\\\\" && \"Directory exists\" || \"Directory missing\")",
+      "PowerShell(if \\(Test-Path -Path \"public\\\\images\\\\\"\\) { \\(Get-ChildItem -Path \"public\\\\images\\\\\" | Measure-Object\\).Count })",
+      "Bash(dir \"C:\\\\git\\\\infinityassurance\")",
+      "Bash(npm test *)",
+      "Bash(npm start *)",
+      "Bash(curl -s http://localhost:3001/)",
+      "Bash(git -C c:/git/infinityassurance add views/inner-page.ejs)",
+      "Bash(git -C c:/git/infinityassurance commit -m \"feat: add inner-page EJS template\")",
+      "Bash(git rm *)",
+      "Bash(timeout 5 node server.js)"
+    ]
+  }
+}
