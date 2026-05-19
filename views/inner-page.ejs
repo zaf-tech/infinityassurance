@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+  <title><%= page.title %></title>
+  <meta name="description" content="<%= page.description %>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header id="main-header">
+    <div class="container header-inner">
+      <div class="logo-wrap">
+        <a href="/"><img src="/images/infinity-symbol-1.png" alt="Infinity Assurance" id="logo"></a>
+      </div>
+      <div id="et-top-navigation">
+        <button class="mobile-toggle" id="mobile-toggle" aria-expanded="false">&#9776;</button>
+        <nav id="site-nav">
+          <ul>
+            <li class="<%= currentPath === '/'         ? 'current' : '' %>"><a href="/">Home</a></li>
+            <li class="<%= currentPath === '/about'    ? 'current' : '' %>"><a href="/about">About Us</a></li>
+            <li class="<%= currentPath === '/services' ? 'current' : '' %>"><a href="/services">Services</a></li>
+            <li class="<%= currentPath === '/news'     ? 'current' : '' %>"><a href="/news">News</a></li>
+            <li class="<%= currentPath === '/contact'  ? 'current' : '' %>"><a href="/contact">Contact Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div id="page-container">
+
+    <section class="page-hero green-bg">
+      <div class="container">
+        <h1><%- page.label %></h1>
+        <% if (page.heading) { %>
+          <p class="page-subheading"><%- page.heading %></p>
+        <% } %>
+      </div>
+    </section>
+
+    <main id="main-content">
+
+      <% if (submitted) { %>
+        <section class="section">
+          <div class="container">
+            <div class="thankyou-box">
+              <h2>Thank you!</h2>
+              <p>We have received your message and will be in touch shortly.</p>
+              <a href="/" class="et_pb_button green-btn">Back to Home</a>
+            </div>
+          </div>
+        </section>
+
+      <% } else { %>
+
+        <% if (page.copy) { %>
+          <section class="section">
+            <div class="container">
+              <p class="page-copy"><%- page.copy %></p>
+            </div>
+          </section>
+        <% } %>
+
+        <% if (page.cards && page.cards.length > 0) { %>
+          <section class="section">
+            <div class="container card-grid">
+              <% page.cards.forEach(function(card) { %>
+                <div class="card">
+                  <h3><%- card.title %></h3>
+                  <p><%- card.text %></p>
+                </div>
+              <% }); %>
+            </div>
+          </section>
+        <% } %>
+
+        <% if (currentPath === '/contact') { %>
+          <section class="section">
+            <div class="container contact-cols">
+              <div class="contact-info green-bg">
+                <p>Visit us</p>
+                <h2>OUR ADDRESS</h2>
+                <% site.address.forEach(function(line) { %><p><%= line %></p><% }); %>
+                <h2>PHONE</h2>
+                <p>Mobile: <%= site.phone %></p>
+                <h2>WORKING HOURS</h2>
+                <p><%- site.hours %></p>
+              </div>
+              <div class="contact-form-wrap">
+                <h2 class="form-title">ONLINE APPOINTMENT</h2>
+                <form method="POST" action="/contact" class="contact-form">
+                  <div class="form-row">
+                    <div class="form-field">
+                      <label for="name">Name</label>
+                      <input type="text" id="name" name="name" placeholder="Name" required>
+                    </div>
+                    <div class="form-field">
+                      <label for="email">Email Address</label>
+                      <input type="email" id="email" name="email" placeholder="Email Address" required>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Message" rows="6" required></textarea>
+                  </div>
+                  <button type="submit" class="et_pb_button green-btn">Submit</button>
+                </form>
+              </div>
+            </div>
+          </section>
+        <% } %>
+
+      <% } %>
+
+    </main>
+
+    <footer id="main-footer">
+      <div id="et-footer-nav">
+        <div class="container">
+          <ul class="bottom-nav">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/news">News</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div id="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <ul class="et-social-icons">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Google+</a></li>
+            <li><a href="#">RSS</a></li>
+          </ul>
+          <p id="footer-info">Designed by <a href="http://www.dexdam.ca/" class="dexdam-link">Dexdam</a></p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+  <title><%= page.title %></title>
+  <meta name="description" content="<%= page.description %>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header id="main-header">
+    <div class="container header-inner">
+      <div class="logo-wrap">
+        <a href="/"><img src="/images/infinity-symbol-1.png" alt="Infinity Assurance" id="logo"></a>
+      </div>
+      <div id="et-top-navigation">
+        <button class="mobile-toggle" id="mobile-toggle" aria-expanded="false">&#9776;</button>
+        <nav id="site-nav">
+          <ul>
+            <li class="current"><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/news">News</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div id="page-container">
+
+    <!-- HERO SLIDER -->
+    <section class="et_pb_slider">
+      <div class="et_pb_slides" id="slider-track">
+        <% page.slides.forEach(function(slide, i) { %>
+          <div class="et_pb_slide<%= i === 0 ? ' et-pb-active-slide' : '' %>">
+            <div class="et_pb_container">
+              <div class="et_pb_slide_description">
+                <h2 class="et_pb_slide_title"><%- slide.title %></h2>
+                <div class="et_pb_slide_content"><p><%= slide.body %></p></div>
+                <a href="<%= slide.cta.href %>" class="et_pb_more_button et_pb_button"><%= slide.cta.label %></a>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+      <a class="et-pb-arrow-prev" id="slider-prev" href="#">&#10094;</a>
+      <a class="et-pb-arrow-next" id="slider-next" href="#">&#10095;</a>
+      <div class="et-pb-controllers" id="slider-dots">
+        <% page.slides.forEach(function(slide, i) { %>
+          <a href="#" class="<%= i === 0 ? 'et-pb-active-control' : '' %>" data-index="<%= i %>"><%= i + 1 %></a>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- INSURANCES 3-column grid -->
+    <section class="et_pb_section law2-section">
+      <div class="container">
+        <h1 class="section-heading-green">INSURANCES</h1>
+        <div class="insurance-card-grid">
+          <% page.insuranceCards.forEach(function(card) { %>
+            <div class="insurance-card-col">
+              <a href="<%= card.href %>"><img src="<%= card.image %>" alt="<%- card.label %>"></a>
+              <div class="card-btn-wrap">
+                <a class="et_pb_button green-outline-btn" href="<%= card.href %>"><%- card.label %></a>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARE RATES CTA BAND -->
+    <section class="compare-band green-bg">
+      <div class="container compare-band-inner">
+        <h2>Compare Insurance Rates Online</h2>
+        <a href="/services" class="big-button bigorange">Compare Insurances</a>
+      </div>
+    </section>
+
+    <!-- SERVICES ICON GRID -->
+    <section class="icon-grid-section">
+      <div class="container">
+        <div class="banner-logo-wrap">
+          <img src="/images/infinity-banner-logo-green-1.png" alt="Infinity Assurance">
+        </div>
+        <div class="icon-grid">
+          <% page.iconGrid.forEach(function(col) { %>
+            <div class="icon-col">
+              <% col.forEach(function(item) { %>
+                <div class="icon-item">
+                  <p><%- item.label %></p>
+                  <a href="<%= item.href %>"><img src="<%= item.image %>" alt="<%- item.label %>" width="95" height="95"></a>
+                </div>
+              <% }); %>
+            </div>
+          <% }); %>
+        </div>
+        <div class="inquiry-band green-bg">
+          <h2>Have inquiry about any of above insurance?</h2>
+          <a class="et_pb_button" href="/contact">Get Quote</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR BELIEF / OUR TEAM -->
+    <section class="belief-section">
+      <div class="belief-cols">
+        <div class="belief-left green-bg">
+          <h2>Our belief:</h2>
+          <p>&ldquo;You don&rsquo;t close a sale, you open a relationship if you want to build long term, successful enterprise.&rdquo; &nbsp;&mdash;Patricia Fripp</p>
+        </div>
+        <div class="belief-right grey-bg">
+          <h2>Our Team</h2>
+          <p>When you buy your policy on InfinityAssurance.ca, there are plenty of people behind the scenes working for your success. It starts with the experienced professionals and web developers on our development team and then leads to our Insurance Agents Team, which put endless efforts in seeking reliable and most efficient insurance policy for your needs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS ACCORDION -->
+    <section class="partners-section">
+      <div class="container">
+        <div class="accordion">
+          <div class="accordion-header" id="partners-toggle">
+            Our Partners <span class="acc-arrow">&#9650;</span>
+          </div>
+          <div class="accordion-body" id="partners-body">
+            <div class="partners-logos">
+              <% page.partners.forEach(function(p) { %>
+                <img src="<%= p.image %>" alt="<%= p.alt %>" class="partner-logo">
+              <% }); %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY ACT / TESTIMONIALS -->
+    <section class="why-section">
+      <div class="container why-cols">
+        <div class="why-left">
+          <h2>Why Should You Take Action Immediately?</h2>
+          <p>&ldquo;Insurance is a way of managing risks. When you buy insurance, you transfer the cost of a potential loss to the insurance company in exchange for a fee, known as the <strong>premium</strong>. Insurance companies invest the funds securely, so it can grow, and pay out when there&rsquo;s a claim.</p>
+          <p>Insurance helps you:</p>
+          <ul class="contentbullets">
+            <li><strong>Maintain your current standard of living</strong> if you become disabled or have a critical illness</li>
+            <li><strong>Cover health care costs</strong> like prescription drugs, dental care, vision care and other health-related items</li>
+            <li><strong>Provide for your family</strong> in the event of a death</li>
+            <li>Take vacations without worrying about flight cancellations or other potential issues&rdquo;</li>
+          </ul>
+          <p class="attribution">&mdash;The Cooperators</p>
+        </div>
+        <div class="why-right">
+          <img src="/images/quote-marks.jpg" alt="" class="quote-marks">
+          <h2>What our Clients Say</h2>
+          <ul>
+            <% page.testimonials.forEach(function(t) { %>
+              <li><p><%= t %></p></li>
+            <% }); %>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSIONATE ABOUT CLIENTS -->
+    <section class="passion-section">
+      <div class="container">
+        <h2 class="passion-heading">We are Passionate About Helping Our Clients Get the Best Compensation</h2>
+        <div class="passion-cols">
+          <div class="passion-text">
+            <p>As a customer-focused and service-oriented company, Infinity Assurance is dedicated to providing our valued customers with caring, convenient and high quality services.</p>
+            <p>We have in place a Customer Services Policy, with service targets set to cover all major service areas. Achievements of the service targets are published and reviewed every year for continuous improvements.</p>
+          </div>
+          <div class="passion-image">
+            <img src="/images/insurance-title-image_tcm7-198694.jpg" alt="Insurance services">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-band-section">
+      <div class="contact-cols">
+        <div class="contact-info green-bg">
+          <p>Visit us</p>
+          <h2>OUR ADDRESS</h2>
+          <% site.address.forEach(function(line) { %><p><%= line %></p><% }); %>
+          <h2>PHONE</h2>
+          <p>Mobile: <%= site.phone %></p>
+          <h2>WORKING HOURS</h2>
+          <p><%- site.hours %></p>
+        </div>
+        <div class="contact-form-wrap">
+          <h2 class="form-title">ONLINE APPOINTMENT</h2>
+          <form method="POST" action="/contact" class="contact-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="h-name">Name</label>
+                <input type="text" id="h-name" name="name" placeholder="Name" required>
+              </div>
+              <div class="form-field">
+                <label for="h-email">Email Address</label>
+                <input type="email" id="h-email" name="email" placeholder="Email Address" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="h-message">Message</label>
+              <textarea id="h-message" name="message" placeholder="Message" rows="6" required></textarea>
+            </div>
+            <button type="submit" class="et_pb_button et_pb_contact_submit">Submit</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="main-footer">
+      <div id="et-footer-nav">
+        <div class="container">
+          <ul class="bottom-nav">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/news">News</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div id="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <ul class="et-social-icons">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Google+</a></li>
+            <li><a href="#">RSS</a></li>
+          </ul>
+          <p id="footer-info">Designed by <a href="http://www.dexdam.ca/" class="dexdam-link">Dexdam</a></p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -13,54 +13,50 @@ app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: false }));
 
-app.use((req, res, next) => {
-  res.locals.site = {
-    name: 'Infinity Assurance',
-    domain: 'infinityassurance.ca',
-    phone: '647-770-0450',
-    phoneDisplay: '647-770-0450',
-    addressLines: ['5 Gianmarco Way', 'Maple, ON', 'L6A 3J4']
-  };
-  res.locals.currentPath = req.path;
-  next();
+const site = {
+  name: 'Infinity Assurance',
+  phone: '647-770-0450',
+  address: ['5 Gianmarco Way', 'Maple, ON', 'L6A 3J4'],
+  hours: 'Monday–Friday: 9:00 – 18:00 | Saturday: 11:00 – 17:00'
+};
+
+app.get('/', (req, res) => {
+  res.render('home', { page: pages.home, site, currentPath: '/' });
 });
 
-function renderPage(pageKey, req, res) {
-  const page = pages[pageKey];
+app.get('/about', (req, res) => {
+  res.render('inner-page', { page: pages.about, site, currentPath: '/about', submitted: false });
+});
 
-  if (!page) {
-    return res.status(404).render('page', {
-      page: pages.notFound,
-      currentPath: req.path,
-      site: res.locals.site
-    });
-  }
+app.get('/services', (req, res) => {
+  res.render('inner-page', { page: pages.services, site, currentPath: '/services', submitted: false });
+});
 
-  return res.render(page.template || 'page', {
-    page,
+app.get('/news', (req, res) => {
+  res.render('inner-page', { page: pages.news, site, currentPath: '/news', submitted: false });
+});
+
+app.get('/contact', (req, res) => {
+  res.render('inner-page', { page: pages.contact, site, currentPath: '/contact', submitted: false });
+});
+
+app.post('/contact', (req, res) => {
+  res.render('inner-page', { page: pages.contact, site, currentPath: '/contact', submitted: true });
+});
+
+app.use((req, res) => {
+  res.status(404).render('inner-page', {
+    page: pages.notFound,
+    site,
     currentPath: req.path,
-    site: res.locals.site
+    submitted: false
+  });
+});
+
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`Infinity Assurance running on http://localhost:${port}`);
   });
 }
 
-app.get('/', (req, res) => renderPage('home', req, res));
-app.get('/about', (req, res) => renderPage('about', req, res));
-app.get('/services', (req, res) => renderPage('services', req, res));
-app.get('/contact', (req, res) => renderPage('contact', req, res));
-app.get('/faq', (req, res) => renderPage('faq', req, res));
-app.get('/testimonials', (req, res) => renderPage('testimonials', req, res));
-app.get('/blog', (req, res) => renderPage('blog', req, res));
-app.get('/privacy', (req, res) => renderPage('privacy', req, res));
-app.get('/terms', (req, res) => renderPage('terms', req, res));
-
-app.use((req, res) => {
-  res.status(404).render('page', {
-    page: pages.notFound,
-    currentPath: req.path,
-    site: res.locals.site
-  });
-});
-
-app.listen(port, () => {
-  console.log(`Infinity Assurance site running on http://localhost:${port}`);
-});
+module.exports = app;
